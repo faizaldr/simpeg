@@ -36,6 +36,13 @@ class CutiController
     {
         AuthMiddleware::handle();
 
+        // Hanya admin (role HRD) yang boleh mengakses. Role diambil dari sesi
+        // server, BUKAN Auth::currentRole() yang mempercayai cookie klien.
+        if (($_SESSION['role'] ?? null) !== 'hrd') {
+            http_response_code(403);
+            exit('403 Forbidden - Halaman ini hanya dapat diakses oleh admin.');
+        }
+
         $rows = Cuti::all();
 
         $pageTitle = 'Daftar Pengajuan Cuti';

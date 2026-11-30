@@ -64,8 +64,10 @@ $role = Auth::currentRole();
         <div class="sidebar-wrapper">
             <ul class="nav sidebar-menu flex-column">
                 <li class="nav-item"><a href="/index.php?page=dashboard" class="nav-link">Dashboard</a></li>
+                <?php if (($_SESSION['role'] ?? null) === 'hrd'): ?>
                 <li class="nav-item"><a href="/karyawan/cari.php" class="nav-link">Data Karyawan</a></li>
                 <li class="nav-item"><a href="/cuti/daftar.php" class="nav-link">Pengajuan Cuti</a></li>
+                <?php endif; ?>
                 <li class="nav-item"><a href="/absensi/import.php" class="nav-link">Import Absensi</a></li>
                 <li class="nav-item"><a href="/payroll/proses.php" class="nav-link">Payroll</a></li>
                 <li class="nav-item"><a href="/dokumen/upload.php" class="nav-link">Dokumen</a></li>
