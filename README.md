@@ -22,8 +22,14 @@ Tahap ini (**inisialisasi**) hanya menyiapkan pondasinya: Laragon aktif, proyek 
 
 ## 2. Prasyarat
 
-- **Laragon** (paket portable Apache + PHP + MySQL/MariaDB untuk Windows) sudah terpasang. Versi PHP/MySQL bawaan tidak masalah selama termasuk rilis stabil terbaru — panduan ini tidak bergantung pada versi spesifik.
-- Folder proyek `simpeg` sudah ada (berisi template tampilan AdminLTE) di lokasi mana pun yang Anda pilih di komputer — sebut lokasi ini `<folder-proyek>`.
+- **Laragon** (paket portable Apache + PHP + MySQL/MariaDB untuk Windows) sudah terpasang.
+- **Ekstensi PHP `zip` aktif** di Laragon:
+  - Klik kanan jendela/ikon Laragon → **PHP** → **Extensions** → pastikan **`zip`** tercentang.
+  - Atau buka file `php.ini` aktif (klik kanan Laragon → **PHP** → **php.ini**), pastikan baris `extension=zip` aktif (tidak diawali titik koma `;`). Setelah itu klik **Reload** / restart Apache.
+- **Composer** sudah terpasang dan dikenali di terminal (`composer -V`):
+  - **Cara 1 (Rekomendasi via Laragon):** Laragon sudah menyertakan Composer bawaan. Klik tombol **Terminal** di Laragon atau klik kanan ikon Laragon → **Tools** → buka terminal Laragon; perintah `composer` sudah otomatis tersedia di PATH.
+  - **Cara 2 (Instal Mandiri di Windows):** Unduh dan jalankan installer resmi [Composer-Setup.exe](https://getcomposer.org/Composer-Setup.exe). Pada saat wizard meminta path `php.exe`, arahkan ke lokasi PHP Laragon (misal: `<lokasi-laragon>\bin\php\php-x.x.x...\php.exe`). Buka command prompt/terminal baru setelah instalasi selesai.
+- Folder proyek `simpeg` sudah ada di lokasi pilihan di komputer — sebut lokasi ini `<folder-proyek>`.
 - File `OWASP_Top10_2025.xlsx` sebagai checklist pengujian, disimpan di lokasi yang mudah diakses (boleh berdampingan dengan `<folder-proyek>`).
 - (Opsional, dipakai belakangan) **OWASP ZAP** atau proxy pengujian sejenis, untuk sesi praktikum lanjutan.
 
