@@ -1,9 +1,7 @@
 # OWASP ASVS v5.0.0 — Daftar Periksa Pengkodean Aman
 
-**Dibuat oleh**: Senior Application Security Engineer (RISEN Framework)
 **Sumber**: OWASP Application Security Verification Standard v5.0.0
 **Sumber CWE**: MITRE CWE Database
-**Bahasa Output**: Bahasa Indonesia
 
 ---
 
