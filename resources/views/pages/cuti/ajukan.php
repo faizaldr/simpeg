@@ -1,7 +1,8 @@
 <?php
-/** View ajukan cuti. Variabel dari CutiController::ajukan(): $message. */
+/** View ajukan cuti. Variabel dari CutiController::ajukan(): $message, $sisaSaldo. */
 ?>
 <h3>Ajukan Cuti</h3>
+<?php if ($sisaSaldo !== null): ?><p class="text-muted">Sisa jatah cuti Anda: <strong><?= (int) $sisaSaldo ?> hari</strong></p><?php endif; ?>
 <?php if ($message): ?><div class="alert alert-info"><?= htmlspecialchars($message) ?></div><?php endif; ?>
 <form method="post" class="card card-body bg-white" style="max-width:480px">
     <div class="mb-3">

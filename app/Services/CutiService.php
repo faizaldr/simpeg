@@ -10,6 +10,12 @@ class CutiService
 {
     private const JATAH_TAHUNAN = 12;
 
+    /** Sisa jatah cuti tahunan milik satu karyawan. */
+    public static function sisaSaldo(int $idKaryawan): int
+    {
+        return self::JATAH_TAHUNAN - Cuti::sumSaldoTerpakai($idKaryawan);
+    }
+
     public static function ajukan(int $idKaryawan, int $jumlahHari, string $catatan): string
     {
         // Langkah 1: BACA saldo

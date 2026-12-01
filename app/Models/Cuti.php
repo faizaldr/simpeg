@@ -35,6 +35,20 @@ class Cuti
         return $stmt->fetchAll();
     }
 
+    /**
+     * Pengajuan cuti milik pegawai yang login saja (karyawan.id_user = users.id).
+     */
+    public static function allByUser(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT c.*, k.nama FROM cuti c JOIN karyawan k ON k.id = c.id_karyawan
+             WHERE k.id_user = ? ORDER BY c.id DESC'
+        );
+        $stmt->execute([$userId]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function approve(int $id): void
     {
         $stmt = Database::connection()->prepare('UPDATE cuti SET status = "disetujui" WHERE id = ?');

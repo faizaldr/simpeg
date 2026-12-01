@@ -13,13 +13,23 @@ class CutiController
 
         $message = null;
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $idKaryawan = (int) ($_SESSION['id_karyawan'] ?? 1);
-            $jumlahHari = (int) ($_POST['jumlah_hari'] ?? 0);
-            $catatan = $_POST['catatan'] ?? '';
+        // Jatah cuti terikat ke karyawan milik akun yang login (dari sesi
+        // server), bukan default id 1 dan bukan input dari klien.
+        $karyawan = Karyawan::findByUserId((int) ($_SESSION['user_id'] ?? 0));
+        $idKaryawan = $karyawan ? (int) $karyawan['id'] : null;
 
-            $message = CutiService::ajukan($idKaryawan, $jumlahHari, $catatan);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if ($idKaryawan === null) {
+                $message = 'Akun ini tidak terhubung ke data karyawan, tidak dapat mengajukan cuti.';
+            } else {
+                $jumlahHari = (int) ($_POST['jumlah_hari'] ?? 0);
+                $catatan = $_POST['catatan'] ?? '';
+
+                $message = CutiService::ajukan($idKaryawan, $jumlahHari, $catatan);
+            }
         }
+
+        $sisaSaldo = $idKaryawan !== null ? CutiService::sisaSaldo($idKaryawan) : null;
 
         $pageTitle = 'Ajukan Cuti';
         require __DIR__ . '/../../resources/views/layouts/header.php';
@@ -36,14 +46,14 @@ class CutiController
     {
         AuthMiddleware::handle();
 
-        // Hanya admin (role HRD) yang boleh mengakses. Role diambil dari sesi
-        // server, BUKAN Auth::currentRole() yang mempercayai cookie klien.
-        if (($_SESSION['role'] ?? null) !== 'hrd') {
-            http_response_code(403);
-            exit('403 Forbidden - Halaman ini hanya dapat diakses oleh admin.');
-        }
+        // Admin (role HRD) melihat semua pengajuan; pegawai lain hanya miliknya
+        // sendiri. Role diambil dari sesi server, BUKAN Auth::currentRole()
+        // yang mempercayai cookie klien.
+        $isAdmin = ($_SESSION['role'] ?? null) === 'hrd';
 
-        $rows = Cuti::all();
+        $rows = $isAdmin
+            ? Cuti::all()
+            : Cuti::allByUser((int) ($_SESSION['user_id'] ?? 0));
 
         $pageTitle = 'Daftar Pengajuan Cuti';
         require __DIR__ . '/../../resources/views/layouts/header.php';

@@ -13,6 +13,15 @@ class Karyawan
         return $stmt->fetch();
     }
 
+    /** Data karyawan milik akun login (karyawan.id_user = users.id). */
+    public static function findByUserId(int $idUser): array|false
+    {
+        $stmt = Database::connection()->prepare('SELECT * FROM karyawan WHERE id_user = ?');
+        $stmt->execute([$idUser]);
+
+        return $stmt->fetch();
+    }
+
     public static function all(): array
     {
         $stmt = Database::connection()->query('SELECT nik, nama FROM karyawan');
