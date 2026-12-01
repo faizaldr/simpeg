@@ -10,6 +10,15 @@ class CutiService
 {
     private const JATAH_TAHUNAN = 12;
 
+    /**
+     * CWE-362 (lab): jeda buatan untuk MELEBARKAN jendela balapan antara
+     * langkah BACA (1) dan langkah TULIS (3). Jeda ini TIDAK menciptakan bug
+     * baru — race condition sudah ada tanpanya; jeda hanya membuatnya mudah
+     * diamati tanpa harus menekan tombol pada mikrodetik yang sama persis.
+     * Set ke 0 untuk menonaktifkan (jendela kembali sempit seperti aslinya).
+     */
+    private const LAB_RACE_DELAY_MICRO = 1_500_000; // 1,5 detik
+
     /** Sisa jatah cuti tahunan milik satu karyawan. */
     public static function sisaSaldo(int $idKaryawan): int
     {
@@ -22,7 +31,12 @@ class CutiService
         $terpakai = Cuti::sumSaldoTerpakai($idKaryawan);
         $sisaSaldo = self::JATAH_TAHUNAN - $terpakai;
 
-        // (jeda sengaja tidak ada penguncian — bandingkan dengan versi terpatch di tutorial)
+        // Jeda sengaja (TANPA penguncian apa pun): memperlebar jendela balapan.
+        // Beberapa permintaan serentak sama-sama berhenti di sini sambil memegang
+        // nilai $sisaSaldo yang SAMA (lama), sebelum satu pun sempat menulis.
+        if (self::LAB_RACE_DELAY_MICRO > 0) {
+            usleep(self::LAB_RACE_DELAY_MICRO);
+        }
 
         // Langkah 2: PERIKSA kecukupan
         if ($jumlahHari > 0 && $jumlahHari <= $sisaSaldo) {

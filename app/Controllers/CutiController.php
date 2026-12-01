@@ -25,6 +25,13 @@ class CutiController
                 $jumlahHari = (int) ($_POST['jumlah_hari'] ?? 0);
                 $catatan = $_POST['catatan'] ?? '';
 
+                // CWE-362 (lab): lepaskan kunci file sesi lebih awal supaya
+                // permintaan serentak dari SATU browser (banyak tab, sesi sama)
+                // TIDAK ikut diserialkan oleh penguncian sesi PHP. Tanpa ini,
+                // race condition tampak "mengantri" padahal hanya terkunci di
+                // level sesi, bukan benar-benar aman. Lihat §6 CWE-362.
+                session_write_close();
+
                 $message = CutiService::ajukan($idKaryawan, $jumlahHari, $catatan);
             }
         }
